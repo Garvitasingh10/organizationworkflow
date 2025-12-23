@@ -1,14 +1,14 @@
 import { Router } from 'express';
-import auth from './routes/auth';
-import user from './routes/user';
-import agendash from './routes/agendash';
+import approvalRoutes from './routes/approval.routes';
+import authRoutes from './routes/auth';
+import userRoutes from './routes/user';
 
-// guaranteed to get dependencies
 export default () => {
-	const app = Router();
-	auth(app);
-	user(app);
-	agendash(app);
+  const app = Router();
 
-	return app
-}
+  app.use('/approvals', approvalRoutes);
+  app.use('/auth', authRoutes);
+  app.use('/users', userRoutes);
+
+  return app;
+};
